@@ -1,0 +1,8 @@
+<h1>All Events</h1>
+
+<% @events.each do |e|%>
+    <section class="event_wrapper">
+    <h5> <%= e.location %> </h5>
+    <p> <%= e.date %> </p>
+    </section>
+<% end %>
