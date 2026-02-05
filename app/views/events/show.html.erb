@@ -4,3 +4,12 @@
 <%= button_to "Attend Event", 
                 event_attendances_path(@event),
                 params: {attendance: { attending_status: true } }%>
+
+<h3>List of attendees:</h3>
+<ul>
+    <% @event.attendees.each do |person| %>
+    <li>
+        <%= person.email %>
+    </li>
+    <%end%>
+</ul>
