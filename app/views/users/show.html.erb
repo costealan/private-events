@@ -1,1 +1,13 @@
 <h1>Your events:</h1>
+<ul>
+    <%@user.attended_events.each do |event|%>
+        <li>
+            <h3>
+                <%=event.location%>
+            </h3>
+            <p>
+                <%=event.date%>
+            </p>
+        </li>
+    <%end%>
+</ul>
