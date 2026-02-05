@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  attendee: one
+  attended_event: one
+  attending_status: false
+
+two:
+  attendee: two
+  attended_event: two
+  attending_status: false
