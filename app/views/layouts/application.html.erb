@@ -24,6 +24,11 @@
   </head>
 
   <body>
+    <nav>
+      <%# missing devise urls for sign in and log out, as they need extra work %>
+      <%= link_to  'Home', events_path%>
+      <%= link_to 'New event', new_event_path%>
+    </nav>
      <% flash.each do |_type, message| %>
         <div role="alert"><%= message %></div>
     <% end %>

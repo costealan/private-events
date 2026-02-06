@@ -3,7 +3,7 @@
 <h1>Past Events</h1>
 <% @events.past.each do |e|%>
     <section class="event_wrapper">
-    <h5> <%= e.location %> </h5>
+    <%= link_to e.location, event_path(e.id)%>
     <p> <%= e.date %> </p>
     </section>
 <% end %>
@@ -13,7 +13,7 @@
 <h1>Future events</h1>
 <% @events.future.each do |e|%>
     <section class="event_wrapper">
-    <h5> <%= e.location %> </h5>
+    <%= link_to e.location, event_path(e.id)%>
     <p> <%= e.date %> </p>
     </section>
 <% end %>
