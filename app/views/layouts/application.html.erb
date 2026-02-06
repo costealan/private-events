@@ -25,9 +25,19 @@
 
   <body>
     <nav>
-      <%# missing devise urls for sign in and log out, as they need extra work %>
       <%= link_to  'Home', events_path%>
-      <%= link_to 'New event', new_event_path%>
+      <% if user_signed_in? %>
+        <%= link_to 'New event', new_event_path%>
+        <%= link_to current_user.email, edit_user_registration_path %>
+        <%= button_to(
+        "Log Out",
+        destroy_user_session_path,
+        method: :delete
+      ) %>
+        <% else %>
+          <%= link_to "Log in", new_user_session_path %>
+          <%= link_to "Register", new_user_registration_path %>
+        <% end %>
     </nav>
      <% flash.each do |_type, message| %>
         <div role="alert"><%= message %></div>
