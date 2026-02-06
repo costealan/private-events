@@ -1,8 +1,20 @@
-<h1>All Events</h1>
-
-<% @events.each do |e|%>
+<h1>All events</h1>
+<section>
+<h1>Past Events</h1>
+<% @events.past.each do |e|%>
     <section class="event_wrapper">
     <h5> <%= e.location %> </h5>
     <p> <%= e.date %> </p>
     </section>
 <% end %>
+</section>
+
+<section>
+<h1>Future events</h1>
+<% @events.future.each do |e|%>
+    <section class="event_wrapper">
+    <h5> <%= e.location %> </h5>
+    <p> <%= e.date %> </p>
+    </section>
+<% end %>
+</section>
