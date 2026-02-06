@@ -1,6 +1,7 @@
-<h1>Your events:</h1>
+<section>
+<h1>Previous Events</h1>
 <ul>
-    <%@user.attended_events.each do |event|%>
+    <%@user.attended_events.where("date <= ?", Time.now).each do |event|%>
         <li>
             <h3>
                 <%=event.location%>
@@ -11,3 +12,19 @@
         </li>
     <%end%>
 </ul>
+</section>
+<section>
+<h1>Future events</h1>
+<ul>
+    <%@user.attended_events.where("date >= ?", Time.now).each do |event|%>
+        <li>
+            <h3>
+                <%=event.location%>
+            </h3>
+            <p>
+                <%=event.date%>
+            </p>
+        </li>
+    <%end%>
+</ul>
+</section>
