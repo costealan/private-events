@@ -5,5 +5,5 @@ class Event < ApplicationRecord
   scope :past, -> { where("date < ?", Time.now) }
   scope :future, -> { where("date >= ?", Time.now) }
 
-  enum :status, { public: 0, private: 1 }, _prefix: true
+  enum :status, { public: 0, private: 1 }, prefix: true
 end
