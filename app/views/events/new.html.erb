@@ -11,5 +11,12 @@
             <%= form.datetime_local_field :date %>
         </div>
 
+        <div>
+            <%= form.radio_button :status, "public" %>
+            <%= form.label :status_public, "Public event" %>
+            <%= form.radio_button :status, "private" %>
+            <%= form.label :status_private, "Private event" %>
+        </div>
+
         <%= form.submit %>
 <% end %>
