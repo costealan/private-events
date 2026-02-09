@@ -1,20 +1,10 @@
 <h1>All events</h1>
 <section>
 <h1>Past Events</h1>
-<% @events.past.each do |e|%>
-    <section class="event_wrapper">
-    <%= link_to e.location, event_path(e.id)%>
-    <p> <%= e.date %> </p>
-    </section>
-<% end %>
+    <%= render partial: "event", collection: @events.past, as: :event%>
 </section>
 
 <section>
 <h1>Future events</h1>
-<% @events.future.each do |e|%>
-    <section class="event_wrapper">
-    <%= link_to e.location, event_path(e.id)%>
-    <p> <%= e.date %> </p>
-    </section>
-<% end %>
+  <%= render partial: "event", collection: @events.future, as: :event%>
 </section>
