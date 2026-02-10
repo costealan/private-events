@@ -1,10 +1,37 @@
 <h3><%=@event.location%></h3>
 <p> <%=@event.date%> </p>
+<section>
+<%if current_user.id == @event.creator_id%>
+    <h4>Invite other people!!</h4>
+    <%@users.each do |user|%>
+        <div>
+            <p><%=user.email%></p>
+            <%= button_to "Invite", 
+            event_invitations_path(@event),
+            params: {invitation: {invited_user_id: user.id} }%>
+        </div>
+    <%end%>
+<%end%>
 
+<%if current_user.id != @event.creator_id%>
 <%= button_to "Attend Event", 
                 event_attendances_path(@event),
-                params: {attendance: { attending_status: true } }%>
+                params: {attendance: { status: :going} }%>
+<%end%>
+</section>
 
+<section>
+    <h3>Invitations sent:</h3>
+    <ul>
+        <%@event.invited_users.each do |invited|%>
+            <li>
+                <%= invited.email%>
+            </li>
+        <%end%>
+    </ul>
+</section>
+
+<section>
 <h3>List of attendees:</h3>
 <ul>
     <% @event.attendees.each do |person| %>
@@ -13,3 +40,4 @@
     </li>
     <%end%>
 </ul>
+</section>
