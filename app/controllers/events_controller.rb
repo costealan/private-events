@@ -7,6 +7,7 @@ class EventsController < ApplicationController
 
   def show
     @event = Event.find(params[:id])
+    users_invite
   end
 
   def new
@@ -24,6 +25,11 @@ class EventsController < ApplicationController
 
   private
   def event_params
-    params.expect(event: [ :location, :date ])
+    params.expect(event: [ :location, :date, :status ])
+  end
+
+  def users_invite
+    @users = User.where.not(id: current_user.id)
+                 .where.not(id: @event.invited_users.select(:id))
   end
 end
