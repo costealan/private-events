@@ -8,3 +8,13 @@
 <h1>Future events</h1>
   <%= render partial: "event", collection: @events.future, as: :event%>
 </section>
+
+<section>
+  <h1>Public events</h1>
+  <%= render partial: "event", collection: @events.status_public, as: :event%>
+</section>
+
+<section>
+  <h1>Private events</h1>
+  <%= render partial: "event", collection: @events.status_private, as: :event%>
+</section>
