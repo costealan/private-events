@@ -16,5 +16,6 @@
 
 <section>
   <h1>Private events</h1>
-  <%= render partial: "event", collection: @events.status_private, as: :event%>
+  <%= render partial: "event", collection: current_user.private_events, as: :event%>
 </section>
+
