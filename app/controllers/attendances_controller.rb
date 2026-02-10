@@ -20,7 +20,7 @@ class AttendancesController < ApplicationController
   private
 
   def attendance_params
-    params.expect(attendance: [ :attending_status ])
+    params.expect(attendance: [ :status ])
   end
 
   def get_event_id
