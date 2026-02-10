@@ -13,23 +13,24 @@
     <%end%>
 <%end%>
 
-<%if current_user.id != @event.creator_id%>
-<%= button_to "Attend Event", 
+<% if current_user.id != @event.creator_id && !@event.attendees.include?(current_user)%>
+    <%= button_to "Attend Event", 
                 event_attendances_path(@event),
-                params: {attendance: { status: :going} }%>
+                params: {attendance: { status: "going"} }%>
 <%end%>
-</section>
 
-<section>
-    <h3>Invitations sent:</h3>
-    <ul>
-        <%@event.invited_users.each do |invited|%>
-            <li>
-                <%= invited.email%>
-            </li>
-        <%end%>
-    </ul>
-</section>
+<% if current_user.id == @event.creator_id%>
+    <section>
+        <h3>Invitations sent:</h3>
+        <ul>
+            <%@event.invited_users.each do |invited|%>
+                <li>
+                    <%= invited.email%>
+                </li>
+            <%end%>
+        </ul>
+    </section>
+<%end%>
 
 <section>
 <h3>List of attendees:</h3>
